@@ -1,0 +1,7 @@
+*.html
+*.csv
+*.txt
+estado_cmi.pl
+.DS_store
+Thumbs.db
+AGENTS.md
