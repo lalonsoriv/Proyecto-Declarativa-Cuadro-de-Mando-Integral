@@ -1,0 +1,48 @@
+:- module(motor, [evaluar_kpi/4, recalcular_valor_real/4,
+                  calcular_meta_periodo/3, factor_ajuste/3,
+                  evaluar_segun_tipo/5, evaluar_valor/4]).
+:- use_module('../data/kpis').
+:- use_module('../data/objetivos').
+:- use_module('../data/registros').
+
+evaluar_kpi(KPI, Area, Mes, Estado) :-
+    recalcular_valor_real(KPI, Area, Mes, ValorReal),
+    evaluar_valor(KPI, ValorReal, Mes, Estado).
+
+evaluar_valor(KPI, Valor, Mes, Estado) :-
+    factor_ajuste(KPI, Mes, Factor),
+    tipo_comparacion(KPI, Tipo),
+    evaluar_segun_tipo(Tipo, KPI, Valor, Factor, Estado).
+
+calcular_meta_periodo(KPI, Mes, MetaPeriodo) :-
+    kpi(KPI, _, _, TipoPlan),
+    naturaleza_kpi(KPI, Naturaleza),
+    meta_anual(KPI, MetaAnual),
+    (   TipoPlan == lineal ->
+        (   Naturaleza == acumulable -> MetaPeriodo is MetaAnual / 12
+        ;   MetaPeriodo = MetaAnual )
+    ;   meta_periodica(KPI, Mes, MetaPeriodo) ).
+
+factor_ajuste(KPI, Mes, Factor) :-
+    calcular_meta_periodo(KPI, Mes, MetaPeriodo),
+    meta_anual(KPI, MetaAnual),
+    MetaAnual =\= 0,
+    Factor is MetaPeriodo / MetaAnual.
+
+recalcular_valor_real(KPI, Area, Mes, ValorReal) :-
+    findall(V, registro(KPI, Area, Mes, V), Valores),
+    Valores \== [],
+    kpi(KPI, _, Metodo, _),
+    (   Metodo == suma -> sum_list(Valores, ValorReal)
+    ;   Metodo == promedio -> sum_list(Valores, Suma), length(Valores, N), ValorReal is Suma / N
+    ;   Metodo == ultimo -> last(Valores, ValorReal) ).
+
+evaluar_segun_tipo(tipo1, KPI, V, Factor, Estado) :-
+    referencias(KPI, RMenor, RMayor),
+    RMenor_Esc is RMenor * Factor, RMayor_Esc is RMayor * Factor,
+    ( V >= RMayor_Esc -> Estado = 'BIEN' ; V =< RMenor_Esc -> Estado = 'MAL' ; Estado = 'REGULAR' ).
+
+evaluar_segun_tipo(tipo2, KPI, V, Factor, Estado) :-
+    referencias(KPI, RMenor, RMayor),
+    RMenor_Esc is RMenor * Factor, RMayor_Esc is RMayor * Factor,
+    ( V =< RMenor_Esc -> Estado = 'BIEN' ; V >= RMayor_Esc -> Estado = 'MAL' ; Estado = 'REGULAR' ).
