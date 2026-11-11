@@ -1,6 +1,7 @@
 :- module(motor, [evaluar_kpi/4, recalcular_valor_real/4,
-                  calcular_meta_periodo/3, factor_ajuste/3,
-                  evaluar_segun_tipo/5, evaluar_valor/4]).
+                  calcular_meta_acumulada/3, calcular_meta_periodo/3,
+                  factor_ajuste/3, evaluar_segun_tipo/5,
+                  evaluar_valor/4]).
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').
 :- use_module('../data/registros').
@@ -29,6 +30,20 @@ factor_ajuste(KPI, Mes, Factor) :-
     MetaAnual =\= 0,
     Factor is MetaPeriodo / MetaAnual.
 
+calcular_meta_acumulada(KPI, Mes, MetaAcumulada) :-
+    kpi(KPI, _, _, TipoPlan),
+    naturaleza_kpi(KPI, Naturaleza),
+    meta_anual(KPI, MetaAnual),
+    (   TipoPlan == lineal ->
+        (   Naturaleza == acumulable -> MetaAcumulada is (MetaAnual / 12) * Mes
+        ;   MetaAcumulada = MetaAnual )
+    ;   (   Naturaleza == acumulable ->
+            findall(Meta, (between(1, Mes, M), meta_periodica(KPI, M, Meta)), Metas),
+            sum_list(Metas, MetaAcumulada)
+        ;   calcular_meta_periodo(KPI, Mes, MetaAcumulada)
+        )
+    ).
+
 recalcular_valor_real(KPI, Area, Mes, ValorReal) :-
     findall(V, registro(KPI, Area, Mes, V), Valores),
     Valores \== [],
@@ -46,3 +61,22 @@ evaluar_segun_tipo(tipo2, KPI, V, Factor, Estado) :-
     referencias(KPI, RMenor, RMayor),
     RMenor_Esc is RMenor * Factor, RMayor_Esc is RMayor * Factor,
     ( V =< RMenor_Esc -> Estado = 'BIEN' ; V >= RMayor_Esc -> Estado = 'MAL' ; Estado = 'REGULAR' ).
+
+evaluar_segun_tipo(tipo3, KPI, V, Factor, Estado) :-
+    referencias_4(KPI, R1, R2, R3, R4),
+    R1_Esc is R1 * Factor, R2_Esc is R2 * Factor,
+    R3_Esc is R3 * Factor, R4_Esc is R4 * Factor,
+    ( V =< R2_Esc, V >= R3_Esc -> Estado = 'BIEN'
+    ; V =< R1_Esc, V > R2_Esc  -> Estado = 'REGULAR'
+    ; V < R3_Esc,  V >= R4_Esc -> Estado = 'REGULAR'
+    ; Estado = 'MAL' ).
+
+evaluar_segun_tipo(tipo4, KPI, V, Factor, Estado) :-
+    referencias_4(KPI, R1, R2, R3, R4),
+    R1_Esc is R1 * Factor, R2_Esc is R2 * Factor,
+    R3_Esc is R3 * Factor, R4_Esc is R4 * Factor,
+    ( V >= R1_Esc -> Estado = 'BIEN'
+    ; V =< R4_Esc -> Estado = 'BIEN'
+    ; V =< R1_Esc, V > R2_Esc -> Estado = 'REGULAR'
+    ; V < R3_Esc,  V >= R4_Esc -> Estado = 'REGULAR'
+    ; Estado = 'MAL' ).
