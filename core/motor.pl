@@ -1,7 +1,7 @@
-:- module(motor, [evaluar_kpi/4, recalcular_valor_real/4,
-                  calcular_meta_acumulada/3, calcular_meta_periodo/3,
-                  factor_ajuste/3, evaluar_segun_tipo/5,
-                  evaluar_valor/4]).
+:- module(motor, [evaluar_kpi/4, evaluar_objetivo_anual/3,
+                  recalcular_valor_real/4, calcular_meta_acumulada/3,
+                  calcular_meta_periodo/3, factor_ajuste/3,
+                  evaluar_segun_tipo/5, evaluar_valor/4]).
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').
 :- use_module('../data/registros').
@@ -80,3 +80,22 @@ evaluar_segun_tipo(tipo4, KPI, V, Factor, Estado) :-
     ; V =< R1_Esc, V > R2_Esc -> Estado = 'REGULAR'
     ; V < R3_Esc,  V >= R4_Esc -> Estado = 'REGULAR'
     ; Estado = 'MAL' ).
+
+evaluar_objetivo_anual(IdObjetivo, Mes, Estado) :-
+    objetivo_anual(IdObjetivo, _, _, _),
+    findall(KPI, kpi_objetivo(KPI, IdObjetivo), ListaKPIs),
+    ListaKPIs \== [],
+    evaluar_lista_kpis(ListaKPIs, Mes, EstadosKPIs),
+    ( member('MAL', EstadosKPIs) -> Estado = 'FALLIDO'
+    ; member('REGULAR', EstadosKPIs) -> Estado = 'EN_RIESGO'
+    ; member('BIEN', EstadosKPIs) -> Estado = 'CUMPLIDO'
+    ; Estado = 'SIN_DATOS' ).
+
+evaluar_lista_kpis([], _, []).
+evaluar_lista_kpis([KPI|Resto], Mes, [EstadoFinal|EstadosResto]) :-
+    findall(Est, (registro(KPI, Area, Mes, _), evaluar_kpi(KPI, Area, Mes, Est)), ListaEstados),
+    ( ListaEstados == [] -> EstadoFinal = 'SIN_DATOS'
+    ; member('MAL', ListaEstados) -> EstadoFinal = 'MAL'
+    ; member('REGULAR', ListaEstados) -> EstadoFinal = 'REGULAR'
+    ; EstadoFinal = 'BIEN' ),
+    evaluar_lista_kpis(Resto, Mes, EstadosResto).
