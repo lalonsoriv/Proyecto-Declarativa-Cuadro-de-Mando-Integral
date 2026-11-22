@@ -250,6 +250,10 @@ correr_pruebas :-
     pruebas_objetivos,
     pruebas_reportes,
     pruebas_validador,
+    pruebas_explicador,
+    pruebas_simulador,
+    pruebas_gestion,
+    pruebas_persistencia,
     resumen.
 
 resumen :-
@@ -729,4 +733,198 @@ pruebas_validador :-
                  ['[ERROR]', 'KPI sin objetivo anual']),
     check_falla('Validar KPI inexistente falla',
                 validar_kpi(no_existe)).
+
+
+% ============================================================
+% 7. METAPROGRAMACION (EXPLICADOR)
+% ============================================================
+
+pruebas_explicador :-
+    seccion('METAPROGRAMACION (EXPLICADOR)'),
+    check_salida('Explicar evaluacion de KPI acumulable',
+                 explicar_evaluacion(ventas_totales, norte, 1),
+                 ['EXPLICACION', 'ventas_totales', 'norte', 'REGULAR',
+                  'Valor real', 'Meta del periodo', 'Meta acumulada',
+                  'Factor de ajuste', 'Referencias ajustadas']),
+    check_salida('Explicar evaluacion de KPI de nivel',
+                 explicar_evaluacion(margen_ganancia, norte, 1),
+                 ['EXPLICACION', 'margen_ganancia', 'nivel', 'BIEN',
+                  'Valor real', 'Meta del periodo']),
+    check('Explicador omite meta acumulada para KPI de nivel',
+          ( with_output_to(string(S), explicar_evaluacion(margen_ganancia, norte, 1)),
+            sub_string(S, _, _, _, 'nivel'),
+            \+ sub_string(S, _, _, _, 'Meta acumulada') )),
+    check_salida('Explicar objetivo anual',
+                 explicar_objetivo(oa1, 1),
+                 ['EXPLICACION OBJETIVO', 'Aumentar ingresos por ventas',
+                  'Responsable: Dir. Comercial', 'FALLIDO',
+                  'ventas_totales', 'margen_ganancia']),
+    check_falla('Explicar KPI inexistente falla',
+                explicar_evaluacion(no_existe, norte, 1)).
+
+
+% ============================================================
+% 8. BASE DE DATOS DINAMICA (SIMULADOR)
+% ============================================================
+
+pruebas_simulador :-
+    seccion('BASE DE DATOS DINAMICA (SIMULADOR)'),
+    retractall(simulador:historial_sim(_, _, _, _, _, _)),
+    check_salida('Historial vacio informa correctamente',
+                 ver_historial_simulaciones, ['No hay simulaciones']),
+    check_salida('Simular ventas bajas produce MAL',
+                 simular(ventas_totales, norte, 1, 10),
+                 ['[SIM]', 'Estado:', 'MAL', '[LIMPIEZA]']),
+    check_eq('La simulacion no altera el dato original',
+             evaluar_kpi(ventas_totales, norte, 1), 'REGULAR'),
+    check_eq('Evaluar KPI simulado sin simulacion activa usa el real',
+             evaluar_kpi_simulado(ventas_totales, norte, 1), 'REGULAR'),
+    check_salida('Simular satisfaccion alta produce BIEN',
+                 simular(satisfaccion_cliente, norte, 2, 99),
+                 ['[SIM]', 'Estado:', 'BIEN', '[LIMPIEZA]']),
+    check_salida('El historial conserva las simulaciones',
+                 ver_historial_simulaciones,
+                 ['ventas_totales', 'norte', 'MAL',
+                  'satisfaccion_cliente', 'BIEN']),
+    check('No queda ningun registro simulado activo',
+          \+ catch(simulador:registro_simulado(_, _, _, _), _, fail)),
+    check_falla('KPI simulado sin datos ni simulacion falla',
+                evaluar_kpi_simulado(ventas_totales, sur, 6, _)),
+    check_salida_siempre('Simular con KPI inexistente informa ERROR',
+                 simular(no_existe, norte, 1, 10),
+                 ['[ERROR]', 'KPI inexistente', 'Simulacion no realizada']),
+    check_salida_siempre('Simular con area invalida informa ERROR',
+                 simular(ventas_totales, centro, 1, 10),
+                 ['[ERROR]', 'Area invalida', 'Simulacion no realizada']),
+    check_salida_siempre('Simular con mes invalido informa ERROR',
+                 simular(ventas_totales, norte, 13, 10),
+                 ['[ERROR]', 'Mes invalido', 'Simulacion no realizada']),
+    check_salida_siempre('Simular con valor no numerico informa ERROR',
+                 simular(ventas_totales, norte, 1, 'abc'),
+                 ['[ERROR]', 'Valor no numerico', 'Simulacion no realizada']),
+    retractall(simulador:historial_sim(_, _, _, _, _, _)).
+
+
+% ============================================================
+% 9. GESTION DE REGISTROS (CRUD)
+% ============================================================
+
+pruebas_gestion :-
+    seccion('GESTION DE REGISTROS (CRUD)'),
+    check_salida('Agregar registro informa OK',
+                 con_registros_preservados(ventas_totales, norte, 7,
+                     agregar_registro(ventas_totales, norte, 7, 1000)),
+                 ['[OK]']),
+    check('Agregar registro crea el hecho',
+          con_registros_preservados(ventas_totales, norte, 7,
+              ( agregar_registro(ventas_totales, norte, 7, 1000),
+                registro(ventas_totales, norte, 7, 1000) ))),
+    check_salida_siempre('Agregar registro con KPI inexistente falla',
+                 agregar_registro(no_existe, norte, 1, 10),
+                 ['[ERROR]', 'KPI inexistente']),
+    check_falla('Agregar registro con KPI inexistente devuelve fallo',
+                agregar_registro(no_existe, norte, 1, 10)),
+    check_salida_siempre('Agregar registro con area invalida falla',
+                 agregar_registro(ventas_totales, centro, 1, 10),
+                 ['[ERROR]', 'Area invalida']),
+    check_salida_siempre('Agregar registro con mes invalido falla',
+                 agregar_registro(ventas_totales, norte, 13, 10),
+                 ['[ERROR]', 'Mes invalido']),
+    check_salida_siempre('Agregar registro con valor no numerico falla',
+                 agregar_registro(ventas_totales, norte, 1, 'abc'),
+                 ['[ERROR]', 'Valor no numerico']),
+    check_salida('Reemplazar registro informa OK y cantidad',
+                 con_registros_preservados(ventas_totales, norte, 1,
+                     reemplazar_registro(ventas_totales, norte, 1, 1111)),
+                 ['[OK]', 'Registros reemplazados']),
+    check('Reemplazar registro sustituye los valores anteriores',
+          con_registros_preservados(ventas_totales, norte, 1,
+              ( reemplazar_registro(ventas_totales, norte, 1, 1111),
+                findall(V, registro(ventas_totales, norte, 1, V), [1111]) ))),
+    check_salida('Eliminar registros informa OK y cantidad',
+                 con_registros_preservados(ventas_totales, norte, 7,
+                     ( agregar_registro(ventas_totales, norte, 7, 888),
+                       eliminar_registros(ventas_totales, norte, 7) )),
+                 ['[OK]', 'Registros eliminados']),
+    check('Eliminar registros borra los hechos',
+          con_registros_preservados(ventas_totales, norte, 7,
+              ( agregar_registro(ventas_totales, norte, 7, 888),
+                eliminar_registros(ventas_totales, norte, 7),
+                \+ registro(ventas_totales, norte, 7, _) ))),
+    check_salida_siempre('Eliminar registros inexistentes informa INFO',
+                 con_registros_preservados(ventas_totales, norte, 7,
+                     eliminar_registros(ventas_totales, norte, 7)),
+                 ['[INFO]', 'No habia registros']),
+    check_salida('Listar todos los registros muestra datos',
+                 listar_registros,
+                 ['KPI', 'Area', 'Mes', 'Valor', 'ventas_totales', 'norte']),
+    check_salida('Listar registros filtrados muestra el valor',
+                 listar_registros(ventas_totales, norte, 1),
+                 ['ventas_totales', 'norte', '1', '600']),
+    check_salida('Listar registros filtrados vacios informa INFO',
+                 listar_registros(ventas_totales, norte, 7),
+                 ['[INFO]', 'No hay registros']).
+
+
+% ============================================================
+% 10. PERSISTENCIA DE ESTADO
+% ============================================================
+
+pruebas_persistencia :-
+    seccion('PERSISTENCIA DE ESTADO'),
+    check('Guardar estado incluye configuracion y datos',
+          con_archivo_preservado('estado_cmi.pl', (
+              guardar_estado,
+              exists_file('estado_cmi.pl'),
+              read_file_to_string('estado_cmi.pl', Contenido, []),
+              sub_string(Contenido, _, _, _, 'kpi('),
+              sub_string(Contenido, _, _, _, 'naturaleza_kpi('),
+              sub_string(Contenido, _, _, _, 'referencias('),
+              sub_string(Contenido, _, _, _, 'meta_periodica('),
+              sub_string(Contenido, _, _, _, 'unidad_kpi('),
+              sub_string(Contenido, _, _, _, 'registro(')
+          ))),
+    check('Guardar/cargar conserva toda la configuracion de un KPI temporal',
+          con_archivo_preservado('estado_cmi.pl', (
+              limpiar_kpi_sintetico(kpi_roundtrip),
+              assertz(kpis:kpi(kpi_roundtrip, financiera, suma, planificada)),
+              assertz(kpis:naturaleza_kpi(kpi_roundtrip, acumulable)),
+              assertz(kpis:tipo_comparacion(kpi_roundtrip, tipo1)),
+              assertz(kpis:referencias(kpi_roundtrip, 1, 2)),
+              assertz(kpis:meta_anual(kpi_roundtrip, 1200)),
+              assertz(kpis:meta_periodica(kpi_roundtrip, 1, 100)),
+              assertz(kpis:unidad_kpi(kpi_roundtrip, 'u')),
+              assertz(registros:registro(kpi_roundtrip, norte, 1, 50)),
+              assertz(simulador:historial_sim(1.0, kpi_roundtrip, norte, 1, 50, 'BIEN')),
+              guardar_estado,
+              limpiar_kpi_sintetico(kpi_roundtrip),
+              retractall(simulador:historial_sim(_, kpi_roundtrip, _, _, _, _)),
+              \+ kpi(kpi_roundtrip, _, _, _),
+              cargar_estado,
+              kpi(kpi_roundtrip, _, _, planificada),
+              naturaleza_kpi(kpi_roundtrip, acumulable),
+              tipo_comparacion(kpi_roundtrip, tipo1),
+              referencias(kpi_roundtrip, 1, 2),
+              meta_anual(kpi_roundtrip, 1200),
+              meta_periodica(kpi_roundtrip, 1, 100),
+              unidad_kpi(kpi_roundtrip, 'u'),
+              registro(kpi_roundtrip, norte, 1, 50),
+              simulador:historial_sim(1.0, kpi_roundtrip, norte, 1, 50, 'BIEN'),
+              limpiar_kpi_sintetico(kpi_roundtrip),
+              retractall(simulador:historial_sim(_, kpi_roundtrip, _, _, _, _))
+          ))),
+    check_salida('Guardar y cargar estado informa OK',
+                 con_archivo_preservado('estado_cmi.pl',
+                     (guardar_estado, cargar_estado)),
+                 ['[OK]']),
+    check_salida('Cargar sin estado previo informa INFO',
+                 con_archivo_preservado('estado_cmi.pl',
+                     (limpiar_archivo('estado_cmi.pl'), cargar_estado)),
+                 ['[INFO]', 'No hay estado']),
+    check_salida('Cargar estado incompatible informa ERROR',
+                 con_archivo_preservado('estado_cmi.pl',
+                     (escribir_archivo('estado_cmi.pl',
+                          'kpi(ventas_totales, financiera, suma, lineal).\n'),
+                      cargar_estado)),
+                 ['[ERROR]', 'incompatible']).
 
