@@ -254,6 +254,8 @@ correr_pruebas :-
     pruebas_simulador,
     pruebas_gestion,
     pruebas_persistencia,
+    pruebas_interfaz,
+    pruebas_menu,
     resumen.
 
 resumen :-
@@ -928,3 +930,56 @@ pruebas_persistencia :-
                       cargar_estado)),
                  ['[ERROR]', 'incompatible']).
 
+
+% ============================================================
+% 11. INTERFAZ DE CONSOLA
+% ============================================================
+
+pruebas_interfaz :-
+    seccion('INTERFAZ DE CONSOLA'),
+    check_salida('write_color imprime el mensaje',
+                 write_color('mensaje de prueba', cyan),
+                 ['mensaje de prueba']),
+    check_salida('imprimir_estado BIEN',
+                 imprimir_estado(ventas_totales, 'BIEN'),
+                 ['ventas_totales', 'BIEN']),
+    check_salida('imprimir_estado REGULAR',
+                 imprimir_estado(ventas_totales, 'REGULAR'),
+                 ['ventas_totales', 'REGULAR']),
+    check_salida('imprimir_estado MAL',
+                 imprimir_estado(ventas_totales, 'MAL'),
+                 ['ventas_totales', 'MAL']),
+    check_salida('imprimir_estado desconocido',
+                 imprimir_estado(ventas_totales, 'OTRO'),
+                 ['ventas_totales', 'SIN ESTADO']).
+
+
+% ============================================================
+% 12. ENTRADA ROBUSTA DEL MENU
+% ============================================================
+
+pruebas_menu :-
+    seccion('ENTRADA ROBUSTA DEL MENU'),
+    check_salida('menu: rechaza mes invalido y luego acepta 3',
+                 con_entrada([13, 3],
+                     ( menu:leer_mes(Mes), Mes == 3 )),
+                 ['[ERROR]', 'entre 1 y 12']),
+    check_salida('menu: rechaza area invalida y luego acepta norte',
+                 con_entrada([centro, norte],
+                     ( menu:leer_area(Area), Area == norte )),
+                 ['[ERROR]', 'Area invalida']),
+    check_salida('menu: rechaza KPI inexistente y luego acepta uno valido',
+                 con_entrada([no_existe, ventas_totales],
+                     ( menu:leer_kpi(KPI), KPI == ventas_totales )),
+                 ['[ERROR]', 'KPI inexistente']),
+    check_salida('menu: rechaza texto donde se espera un entero',
+                 con_entrada([abc, 5],
+                     ( menu:leer_entero('Numero: ', N), N == 5 )),
+                 ['[ERROR]', 'numero entero']),
+    check_salida('menu: rechaza texto donde se espera un numero',
+                 con_entrada([abc, 12.5],
+                     ( menu:leer_numero('Valor: ', N2), N2 =:= 12.5 )),
+                 ['[ERROR]', 'valor numerico']),
+    check('menu: ante EOF cancela la entrada con excepcion controlada',
+          con_entrada([],
+              catch(menu:leer_entero('Numero: ', _), entrada_cancelada, true))).
