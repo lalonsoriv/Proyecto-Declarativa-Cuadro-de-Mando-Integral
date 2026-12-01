@@ -11,7 +11,8 @@
 simular(KPI, Area, Mes, NuevoValor) :-
     (   validar_registro(KPI, Area, Mes, NuevoValor) ->
         simular_valido(KPI, Area, Mes, NuevoValor)
-    ;   write_color('[ERROR] Simulacion no realizada.', red) ).
+    ;   write_color('[ERROR] Simulacion no realizada.', red),
+        fail ).
 
 simular_valido(KPI, Area, Mes, NuevoValor) :-
     write_color('[SIM] Simulando nuevo valor...', cyan),

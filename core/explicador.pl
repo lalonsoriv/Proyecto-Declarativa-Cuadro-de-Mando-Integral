@@ -42,5 +42,5 @@ explicar_objetivo(IdObj, Mes) :-
     format('Estado del objetivo: ~w~n', [EstadoObj]),
     format('Desglose de KPIs:~n'),
     forall(kpi_objetivo(KPI, IdObj),
-           ( (evaluar_kpi(KPI, _, Mes, EstKPI) -> true ; EstKPI = 'SIN DATOS'),
+           ( evaluar_kpi_global(KPI, Mes, EstKPI),
              format('  - ~w: ~w~n', [KPI, EstKPI]))).
