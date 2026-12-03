@@ -548,7 +548,14 @@ pruebas_motor :-
              evaluar_valor(costos_operativos, 310, 1), 'REGULAR'),
     check('Evaluar KPI es determinista',
           (evaluar_kpi(ventas_totales, norte, 1, A),
-           evaluar_kpi(ventas_totales, norte, 1, B), A == B)).
+           evaluar_kpi(ventas_totales, norte, 1, B), A == B)),
+
+    check_eq('Estado global ventas_totales mes 1 agrega todas las areas',
+             evaluar_kpi_global(ventas_totales, 1), 'MAL'),
+    check_eq('Estado global margen_ganancia mes 1 agrega todas las areas',
+             evaluar_kpi_global(margen_ganancia, 1), 'BIEN'),
+    check_eq('Estado global de KPI sin datos es SIN_DATOS',
+             evaluar_kpi_global(ventas_totales, 7), 'SIN_DATOS').
 
 
 % ============================================================
@@ -761,6 +768,9 @@ pruebas_explicador :-
                  ['EXPLICACION OBJETIVO', 'Aumentar ingresos por ventas',
                   'Responsable: Dir. Comercial', 'FALLIDO',
                   'ventas_totales', 'margen_ganancia']),
+    check_salida('Explicar objetivo usa el estado agregado de todas las areas',
+                 explicar_objetivo(oa1, 1),
+                 ['FALLIDO', 'ventas_totales: MAL', 'margen_ganancia: BIEN']),
     check_falla('Explicar KPI inexistente falla',
                 explicar_evaluacion(no_existe, norte, 1)).
 
@@ -804,6 +814,14 @@ pruebas_simulador :-
     check_salida_siempre('Simular con valor no numerico informa ERROR',
                  simular(ventas_totales, norte, 1, 'abc'),
                  ['[ERROR]', 'Valor no numerico', 'Simulacion no realizada']),
+    check_falla('Simular con KPI inexistente devuelve fallo',
+                with_output_to(string(_), simular(no_existe, norte, 1, 10))),
+    check_falla('Simular con area invalida devuelve fallo',
+                with_output_to(string(_), simular(ventas_totales, centro, 1, 10))),
+    check_falla('Simular con mes invalido devuelve fallo',
+                with_output_to(string(_), simular(ventas_totales, norte, 13, 10))),
+    check_falla('Simular con valor no numerico devuelve fallo',
+                with_output_to(string(_), simular(ventas_totales, norte, 1, 'abc'))),
     retractall(simulador:historial_sim(_, _, _, _, _, _)).
 
 
