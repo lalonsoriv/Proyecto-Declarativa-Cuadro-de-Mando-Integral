@@ -19,7 +19,7 @@ valida la calidad de los datos y genera reportes CSV.
 - CRUD de registros desde el menu (agregar, reemplazar, eliminar, listar).
 - Validacion integral de configuracion y de integridad referencial.
 - Persistencia versionada del estado (`estado_cmi.pl`).
-- 212 pruebas automatizadas.
+- 220 pruebas automatizadas.
 
 ## Requisitos
 
