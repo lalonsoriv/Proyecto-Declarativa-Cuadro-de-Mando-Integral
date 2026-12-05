@@ -30,9 +30,13 @@ objetivos_fallidos(Mes, ListaObjetivos) :-
 
 % Reporte 4: Exportar los resultados a un CSV para Excel
 exportar_csv :-
-    tell('reporte_kpis.csv'),
-    write('KPI,Area,Mes,Estado'), nl,
-    forall((kpi(KPI,_,_,_), registro(KPI, Area, Mes, _), evaluar_kpi(KPI, Area, Mes, Estado)),
-           format('~w,~w,~w,~w~n', [KPI, Area, Mes, Estado])),
-    told,
+    setup_call_cleanup(
+        open('reporte_kpis.csv', write, Flujo),
+        exportar_csv_flujo(Flujo),
+        close(Flujo)),
     writeln('[OK] Archivo reporte_kpis.csv generado.').
+
+exportar_csv_flujo(Flujo) :-
+    format(Flujo, 'KPI,Area,Mes,Estado~n', []),
+    forall((kpi(KPI,_,_,_), registro(KPI, Area, Mes, _), evaluar_kpi(KPI, Area, Mes, Estado)),
+           format(Flujo, '~w,~w,~w,~w~n', [KPI, Area, Mes, Estado])).
