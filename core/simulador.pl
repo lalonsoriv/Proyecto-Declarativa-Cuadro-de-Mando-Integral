@@ -1,6 +1,5 @@
-:- module(simulador, [simular/4, ver_historial_simulaciones/0, evaluar_kpi_simulado/4]).
+:- module(simulador, [simular/4, ver_historial_simulaciones/0]).
 :- dynamic historial_sim/6.
-:- dynamic registro_simulado/4.
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').
 :- use_module('../data/registros').
@@ -16,18 +15,12 @@ simular(KPI, Area, Mes, NuevoValor) :-
 
 simular_valido(KPI, Area, Mes, NuevoValor) :-
     write_color('[SIM] Simulando nuevo valor...', cyan),
-    asserta(registro_simulado(KPI, Area, Mes, NuevoValor)),
-    (   evaluar_kpi_simulado(KPI, Area, Mes, Estado) ->
+    Overrides = [override(KPI, Area, Mes, NuevoValor)],
+    (   evaluar_kpi_con(KPI, Area, Mes, Overrides, Estado) ->
         write_color('[RESULTADO] Estado: ', green), write_color(Estado, yellow),
         get_time(T), assertz(historial_sim(T, KPI, Area, Mes, NuevoValor, Estado))
     ;   write_color('No se pudo evaluar.', red) ),
-    retractall(registro_simulado(KPI, Area, Mes, _)),
-    write_color('[LIMPIEZA] Simulacion terminada.', cyan).
-
-evaluar_kpi_simulado(KPI, Area, Mes, Estado) :-
-    (   registro_simulado(KPI, Area, Mes, ValorSimulado) -> ValorReal = ValorSimulado
-    ;   recalcular_valor_real(KPI, Area, Mes, ValorReal) ),
-    evaluar_valor(KPI, ValorReal, Mes, Estado).
+    write_color('[FIN] Simulacion terminada.', cyan).
 
 ver_historial_simulaciones :-
     write_color('--- HISTORIAL DE SIMULACIONES ---', blue),

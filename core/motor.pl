@@ -1,13 +1,16 @@
-:- module(motor, [evaluar_kpi/4, evaluar_kpi_global/3, evaluar_objetivo_anual/3,
-                  recalcular_valor_real/4, calcular_meta_acumulada/3,
-                  calcular_meta_periodo/3, factor_ajuste/3,
-                  evaluar_segun_tipo/5, evaluar_valor/4]).
+:- module(motor, [evaluar_kpi/4, evaluar_kpi_con/5, evaluar_kpi_global/3,
+                  evaluar_objetivo_anual/3, recalcular_valor_real/4,
+                  calcular_meta_acumulada/3, calcular_meta_periodo/3,
+                  factor_ajuste/3, evaluar_segun_tipo/5, evaluar_valor/4]).
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').
 :- use_module('../data/registros').
 
 evaluar_kpi(KPI, Area, Mes, Estado) :-
-    recalcular_valor_real(KPI, Area, Mes, ValorReal),
+    evaluar_kpi_con(KPI, Area, Mes, [], Estado).
+
+evaluar_kpi_con(KPI, Area, Mes, Overrides, Estado) :-
+    recalcular_valor_real_con(KPI, Area, Mes, Overrides, ValorReal),
     evaluar_valor(KPI, ValorReal, Mes, Estado).
 
 evaluar_valor(KPI, Valor, Mes, Estado) :-
@@ -45,12 +48,27 @@ calcular_meta_acumulada(KPI, Mes, MetaAcumulada) :-
     ).
 
 recalcular_valor_real(KPI, Area, Mes, ValorReal) :-
-    findall(V, registro(KPI, Area, Mes, V), Valores),
+    recalcular_valor_real_con(KPI, Area, Mes, [], ValorReal).
+
+recalcular_valor_real_con(KPI, Area, Mes, Overrides, ValorReal) :-
+    (   memberchk(override(KPI, Area, Mes, Valor), Overrides)
+    ->  Valores = [Valor]
+    ;   findall(V, registro(KPI, Area, Mes, V), Valores)
+    ),
     Valores \== [],
     kpi(KPI, _, Metodo, _),
-    (   Metodo == suma -> sum_list(Valores, ValorReal)
-    ;   Metodo == promedio -> sum_list(Valores, Suma), length(Valores, N), ValorReal is Suma / N
-    ;   Metodo == ultimo -> last(Valores, ValorReal) ).
+    calcular_metodo(Metodo, Valores, ValorReal).
+
+calcular_metodo(suma, Valores, ValorReal) :-
+    sum_list(Valores, ValorReal).
+
+calcular_metodo(promedio, Valores, ValorReal) :-
+    sum_list(Valores, Suma),
+    length(Valores, N),
+    ValorReal is Suma / N.
+
+calcular_metodo(ultimo, Valores, ValorReal) :-
+    last(Valores, ValorReal).
 
 evaluar_segun_tipo(tipo1, KPI, V, Factor, Estado) :-
     referencias(KPI, RMenor, RMayor),
