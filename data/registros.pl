@@ -1,7 +1,7 @@
 :- module(registros, [registro/4]).
 :- dynamic registro/4.
 
-% Area norte - meses 1 a 6
+% Área norte - meses 1 a 6
 registro(ventas_totales, norte, 1, 600).
 registro(margen_ganancia, norte, 1, 25).
 registro(costos_operativos, norte, 1, 320).
@@ -104,7 +104,7 @@ registro(cumplimiento_sla, norte, 6, 96).
 registro(incidentes_seguridad, norte, 6, 0).
 registro(ideas_innovadoras, norte, 6, 13).
 
-% Area rrhh - meses 1 a 6
+% Área rrhh - meses 1 a 6
 registro(capacitacion_personal, rrhh, 1, 12).
 registro(rotacion_personal, rrhh, 1, 11).
 registro(satisfaccion_empleados, rrhh, 1, 70).
@@ -135,7 +135,7 @@ registro(rotacion_personal, rrhh, 6, 2).
 registro(satisfaccion_empleados, rrhh, 6, 92).
 registro(ausentismo, rrhh, 6, 1).
 
-% Area sur - meses 1 a 3
+% Área sur - meses 1 a 3
 registro(ventas_totales, sur, 1, 500).
 registro(margen_ganancia, sur, 1, 22).
 registro(costos_operativos, sur, 1, 200).
@@ -163,7 +163,7 @@ registro(eficiencia_procesos, sur, 3, 70).
 registro(quejas_recibidas, sur, 3, 4).
 registro(nuevos_clientes, sur, 3, 30).
 
-% Area este - meses 1 a 3
+% Área este - meses 1 a 3
 registro(ventas_totales, este, 1, 200).
 registro(margen_ganancia, este, 1, 18).
 registro(costos_operativos, este, 1, 120).

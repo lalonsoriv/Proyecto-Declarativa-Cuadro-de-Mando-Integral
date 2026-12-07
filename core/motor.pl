@@ -99,7 +99,7 @@ evaluar_segun_tipo(tipo4, KPI, V, Factor, Estado) :-
     ; V < R3_Esc,  V >= R4_Esc -> Estado = 'REGULAR'
     ; Estado = 'MAL' ).
 
-% Estado de un KPI agregando todas las areas con datos en el mes.
+% Estado de un KPI agregando todas las áreas con datos en el mes.
 evaluar_kpi_global(KPI, Mes, Estado) :-
     findall(Est, (registro(KPI, Area, Mes, _), evaluar_kpi(KPI, Area, Mes, Est)), ListaEstados),
     (   ListaEstados == [] -> Estado = 'SIN_DATOS'

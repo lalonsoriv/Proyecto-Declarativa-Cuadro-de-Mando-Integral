@@ -9,7 +9,7 @@
 :- dynamic meta_periodica/3.
 :- dynamic unidad_kpi/2.
 
-% kpi(Id, Perspectiva, Metodo, Plan)
+% kpi(Id, Perspectiva, Método, Plan)
 kpi(ventas_totales, financiera, suma, lineal).
 kpi(margen_ganancia, financiera, promedio, lineal).
 kpi(costos_operativos, financiera, suma, lineal).
@@ -160,7 +160,7 @@ unidad_kpi(quejas_recibidas, 'Unidades').
 unidad_kpi(nuevos_clientes, 'Clientes').
 unidad_kpi(eficiencia_procesos, '%').
 unidad_kpi(tasa_errores, '%').
-unidad_kpi(tiempo_ciclo, 'Dias').
+unidad_kpi(tiempo_ciclo, 'Días').
 unidad_kpi(cumplimiento_sla, '%').
 unidad_kpi(incidentes_seguridad, 'Incidentes').
 unidad_kpi(capacitacion_personal, 'Horas').

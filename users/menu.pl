@@ -16,10 +16,10 @@ menu :-
 
 menu_principal :-
     nl, write_color('=========================================', blue),
-    write_color('   SISTEMA EXPERTO CMI - MENU PRINCIPAL ', blue),
+    write_color('   SISTEMA EXPERTO CMI - MENÚ PRINCIPAL ', blue),
     write_color('=========================================', blue),
-    write_color('1. Ver Tablero de un Area', cyan),
-    write_color('2. Explicar Evaluacion de un KPI', cyan),
+    write_color('1. Ver Tablero de un Área', cyan),
+    write_color('2. Explicar Evaluación de un KPI', cyan),
     write_color('3. Simulador What-If', cyan),
     write_color('4. Ver Historial de Simulaciones', cyan),
     write_color('5. Diagnosticar calidad de datos', cyan),
@@ -30,7 +30,7 @@ menu_principal :-
     write_color('10. Eliminar Registros', cyan),
     write_color('11. Listar Registros', cyan),
     write_color('0. Salir', red),
-    leer_entero('Elige una opcion (0-11): ', Opcion),
+    leer_entero('Elige una opción (0-11): ', Opcion),
     ejecutar_opcion(Opcion).
 
 ejecutar_opcion(1) :-
@@ -39,7 +39,7 @@ ejecutar_opcion(1) :-
     (   tablero_area(Mes, Area, Tablero) ->
         write_color('Resultados:', green), nl,
         forall(member(estado(K, E), Tablero), imprimir_estado(K, E))
-    ;   write_color('No hay datos para esa area y mes.', red) ),
+    ;   write_color('No hay datos para esa área y mes.', red) ),
     menu.
 
 ejecutar_opcion(2) :-
@@ -48,7 +48,7 @@ ejecutar_opcion(2) :-
     leer_mes(Mes),
     (   explicar_evaluacion(KPI, Area, Mes) ->
         true
-    ;   write_color('No se pudo generar la explicacion (verifica los datos).', red) ),
+    ;   write_color('No se pudo generar la explicación (verifica los datos).', red) ),
     menu.
 
 ejecutar_opcion(3) :-
@@ -85,7 +85,7 @@ ejecutar_opcion(10) :-
     menu.
 ejecutar_opcion(11) :- listar_registros, menu.
 ejecutar_opcion(0) :- write_color('Saliendo del sistema...', green), nl.
-ejecutar_opcion(_) :- write_color('Opcion no valida (0-11).', red), nl, menu.
+ejecutar_opcion(_) :- write_color('Opción no válida (0-11).', red), nl, menu.
 
 % ---------- Lectura robusta de entrada ----------
 
@@ -107,7 +107,7 @@ leer_entero(Mensaje, Numero) :-
     leer_termino(Mensaje, Termino),
     (   integer(Termino) ->
         Numero = Termino
-    ;   write_color('[ERROR] Debes ingresar un numero entero.', red), nl,
+    ;   write_color('[ERROR] Debes ingresar un número entero.', red), nl,
         leer_entero(Mensaje, Numero)
     ).
 
@@ -115,7 +115,7 @@ leer_numero(Mensaje, Numero) :-
     leer_termino(Mensaje, Termino),
     (   number(Termino) ->
         Numero = Termino
-    ;   write_color('[ERROR] Debes ingresar un valor numerico.', red), nl,
+    ;   write_color('[ERROR] Debes ingresar un valor numérico.', red), nl,
         leer_numero(Mensaje, Numero)
     ).
 
@@ -123,15 +123,15 @@ leer_atom(Mensaje, Atomo) :-
     leer_termino(Mensaje, Termino),
     (   atom(Termino), Termino \== invalido ->
         Atomo = Termino
-    ;   write_color('[ERROR] Debes ingresar un nombre valido.', red), nl,
+    ;   write_color('[ERROR] Debes ingresar un nombre válido.', red), nl,
         leer_atom(Mensaje, Atomo)
     ).
 
 leer_area(Area) :-
-    leer_atom('Ingresa el area (norte/sur/este/rrhh): ', Valor),
+    leer_atom('Ingresa el área (norte/sur/este/rrhh): ', Valor),
     (   member(Valor, [norte, sur, este, rrhh]) ->
         Area = Valor
-    ;   write_color('[ERROR] Area invalida. Usa norte, sur, este o rrhh.', red), nl,
+    ;   write_color('[ERROR] Área inválida. Usa norte, sur, este o rrhh.', red), nl,
         leer_area(Area)
     ).
 

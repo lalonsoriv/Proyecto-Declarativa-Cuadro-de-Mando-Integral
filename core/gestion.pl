@@ -9,7 +9,7 @@ agregar_registro(KPI, Area, Mes, Valor) :-
     (   validar_registro(KPI, Area, Mes, Valor) ->
         assertz(registros:registro(KPI, Area, Mes, Valor)),
         write_color('[OK] Registro agregado.', green)
-    ;   write_color('[ERROR] No se agrego el registro.', red),
+    ;   write_color('[ERROR] No se agregó el registro.', red),
         fail
     ).
 
@@ -29,11 +29,11 @@ eliminar_registros(KPI, Area, Mes) :-
     (   Cantidad > 0 ->
         format('[OK] Registros eliminados en ~w/~w mes ~w: ~w.~n',
                [KPI, Area, Mes, Cantidad])
-    ;   format('[INFO] No habia registros en ~w/~w mes ~w.~n',
+    ;   format('[INFO] No había registros en ~w/~w mes ~w.~n',
                [KPI, Area, Mes]) ).
 
 listar_registros :-
-    format('KPI | Area | Mes | Valor~n'),
+    format('KPI | Área | Mes | Valor~n'),
     forall(registro(KPI, Area, Mes, Valor),
            format('~w | ~w | ~w | ~w~n', [KPI, Area, Mes, Valor])).
 
@@ -48,8 +48,8 @@ validar_registro(KPI, Area, Mes, Valor) :-
     (   kpi(KPI, _, _, _) -> true
     ;   format('[ERROR] KPI inexistente: ~w~n', [KPI]), fail ),
     (   member(Area, [norte, sur, este, rrhh]) -> true
-    ;   format('[ERROR] Area invalida: ~w~n', [Area]), fail ),
+    ;   format('[ERROR] Área inválida: ~w~n', [Area]), fail ),
     (   integer(Mes), Mes >= 1, Mes =< 12 -> true
-    ;   format('[ERROR] Mes invalido (1-12): ~w~n', [Mes]), fail ),
+    ;   format('[ERROR] Mes inválido (1-12): ~w~n', [Mes]), fail ),
     (   number(Valor) -> true
-    ;   format('[ERROR] Valor no numerico: ~w~n', [Valor]), fail ).
+    ;   format('[ERROR] Valor no numérico: ~w~n', [Valor]), fail ).

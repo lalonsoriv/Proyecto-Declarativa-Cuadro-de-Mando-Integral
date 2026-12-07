@@ -12,7 +12,7 @@ guardar_estado :-
     write_color('[OK] Estado guardado en estado_cmi.pl', green).
 
 guardar_estado_flujo(Flujo) :-
-    format(Flujo, '% --- ESTADO GUARDADO DINAMICAMENTE ---~n', []),
+    format(Flujo, '% --- ESTADO GUARDADO DINÁMICAMENTE ---~n', []),
     guardar_hecho(Flujo, estado_version(2)),
     forall(kpis:kpi(A, B, C, D), guardar_hecho(Flujo, kpi(A, B, C, D))),
     forall(kpis:naturaleza_kpi(A, B), guardar_hecho(Flujo, naturaleza_kpi(A, B))),
@@ -42,7 +42,7 @@ cargar_estado_flujo(Flujo) :-
     (   Primer == estado_version(2) ->
         cargar_hechos(Flujo),
         write_color('[OK] Estado cargado desde estado_cmi.pl', green)
-    ;   write_color('[ERROR] Estado incompatible o corrupto; no se cargo.', red)
+    ;   write_color('[ERROR] Estado incompatible o corrupto; no se cargó.', red)
     ).
 
 cargar_hechos(Flujo) :-

@@ -10,7 +10,7 @@
 simular(KPI, Area, Mes, NuevoValor) :-
     (   validar_registro(KPI, Area, Mes, NuevoValor) ->
         simular_valido(KPI, Area, Mes, NuevoValor)
-    ;   write_color('[ERROR] Simulacion no realizada.', red),
+    ;   write_color('[ERROR] Simulación no realizada.', red),
         fail ).
 
 simular_valido(KPI, Area, Mes, NuevoValor) :-
@@ -20,12 +20,12 @@ simular_valido(KPI, Area, Mes, NuevoValor) :-
         write_color('[RESULTADO] Estado: ', green), write_color(Estado, yellow),
         get_time(T), assertz(historial_sim(T, KPI, Area, Mes, NuevoValor, Estado))
     ;   write_color('No se pudo evaluar.', red) ),
-    write_color('[FIN] Simulacion terminada.', cyan).
+    write_color('[FIN] Simulación terminada.', cyan).
 
 ver_historial_simulaciones :-
     write_color('--- HISTORIAL DE SIMULACIONES ---', blue),
     (   findall(h(T, K, A, M, V, E), historial_sim(T, K, A, M, V, E), Historial),
         Historial \== [] ->
         forall(member(h(_, K, A, M, V, E), Historial),
-               format('KPI: ~w | Area: ~w | Mes: ~w | Valor: ~w -> ~w~n', [K, A, M, V, E]))
+               format('KPI: ~w | Área: ~w | Mes: ~w | Valor: ~w -> ~w~n', [K, A, M, V, E]))
     ;   write_color('No hay simulaciones registradas.', yellow) ).

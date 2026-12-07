@@ -40,11 +40,11 @@ check(Nombre, Meta) :-
     catch(
         (   Meta ->
             registrar_ok, format('[OK] ~w~n', [Nombre])
-        ;   registrar_fallo, format('[ERROR] ~w: la consulta fallo~n', [Nombre])
+        ;   registrar_fallo, format('[ERROR] ~w: la consulta falló~n', [Nombre])
         ),
         E,
         (   registrar_fallo,
-            format('[ERROR] ~w: excepcion ~w~n', [Nombre, E]) )).
+            format('[ERROR] ~w: excepción ~w~n', [Nombre, E]) )).
 
 check_eq(Nombre, Meta, Esperado) :-
     catch(
@@ -55,11 +55,11 @@ check_eq(Nombre, Meta, Esperado) :-
                 format('[ERROR] ~w. Esperado: ~w, Obtenido: ~w~n',
                        [Nombre, Esperado, Obtenido]) )
         ;   registrar_fallo,
-            format('[ERROR] ~w: la consulta fallo~n', [Nombre])
+            format('[ERROR] ~w: la consulta falló~n', [Nombre])
         ),
         E,
         (   registrar_fallo,
-            format('[ERROR] ~w: excepcion ~w~n', [Nombre, E]) )).
+            format('[ERROR] ~w: excepción ~w~n', [Nombre, E]) )).
 
 check_num(Nombre, Meta, Esperado) :-
     catch(
@@ -70,21 +70,21 @@ check_num(Nombre, Meta, Esperado) :-
                 format('[ERROR] ~w. Esperado: ~w, Obtenido: ~w~n',
                        [Nombre, Esperado, Obtenido]) )
         ;   registrar_fallo,
-            format('[ERROR] ~w: la consulta fallo~n', [Nombre])
+            format('[ERROR] ~w: la consulta falló~n', [Nombre])
         ),
         E,
         (   registrar_fallo,
-            format('[ERROR] ~w: excepcion ~w~n', [Nombre, E]) )).
+            format('[ERROR] ~w: excepción ~w~n', [Nombre, E]) )).
 
 check_falla(Nombre, Meta) :-
     catch(
         (   Meta ->
-            registrar_fallo, format('[ERROR] ~w: debia fallar~n', [Nombre])
+            registrar_fallo, format('[ERROR] ~w: debía fallar~n', [Nombre])
         ;   registrar_ok, format('[OK] ~w~n', [Nombre])
         ),
         E,
         (   registrar_fallo,
-            format('[ERROR] ~w: excepcion inesperada ~w~n', [Nombre, E]) )).
+            format('[ERROR] ~w: excepción inesperada ~w~n', [Nombre, E]) )).
 
 check_salida(Nombre, Meta, Subcadenas) :-
     catch(
@@ -96,11 +96,11 @@ check_salida(Nombre, Meta, Subcadenas) :-
                 format('[ERROR] ~w. Salida obtenida: ~w~n',
                        [Nombre, Salida]) )
         ;   registrar_fallo,
-            format('[ERROR] ~w: la consulta fallo~n', [Nombre])
+            format('[ERROR] ~w: la consulta falló~n', [Nombre])
         ),
         E,
         (   registrar_fallo,
-            format('[ERROR] ~w: excepcion ~w~n', [Nombre, E]) )).
+            format('[ERROR] ~w: excepción ~w~n', [Nombre, E]) )).
 
 check_salida_siempre(Nombre, Meta, Subcadenas) :-
     catch(
@@ -114,7 +114,7 @@ check_salida_siempre(Nombre, Meta, Subcadenas) :-
         ),
         E,
         (   registrar_fallo,
-            format('[ERROR] ~w: excepcion ~w~n', [Nombre, E]) )).
+            format('[ERROR] ~w: excepción ~w~n', [Nombre, E]) )).
 
 % ---------- Utilidades de estado temporal ----------
 
@@ -235,7 +235,7 @@ con_entrada(Lineas, Meta) :-
         ( seen, delete_file(Archivo) )).
 
 % ============================================================
-% EJECUCION
+% EJECUCIÓN
 % ============================================================
 
 
@@ -276,18 +276,18 @@ resumen :-
 
 pruebas_integridad :-
     seccion('INTEGRIDAD DE DATOS'),
-    check('Cada objetivo estrategico apunta a una perspectiva valida',
+    check('Cada objetivo estratégico apunta a una perspectiva válida',
           forall(objetivo_estrategico(_, _, P), perspectiva(P))),
-    check('Cada objetivo anual referencia un objetivo estrategico existente',
+    check('Cada objetivo anual referencia un objetivo estratégico existente',
           forall(objetivo_anual(_, OE, _, _), objetivo_estrategico(OE, _, _))),
-    check('Cada asociacion KPI-objetivo referencia KPI y objetivo existentes',
+    check('Cada asociación KPI-objetivo referencia KPI y objetivo existentes',
           forall(kpi_objetivo(K, O),
                  (kpi(K, _, _, _), objetivo_anual(O, _, _, _)))),
     check('Cada objetivo anual tiene al menos un KPI asociado',
           forall(objetivo_anual(O, _, _, _), kpi_objetivo(_, O))),
     check('Cada objetivo anual tiene responsable',
           forall(objetivo_anual(O, _, _, _), responsable_objetivo(O, _))),
-    check('Cada KPI tiene tipo de comparacion',
+    check('Cada KPI tiene tipo de comparación',
           forall(kpi(K, _, _, _), tipo_comparacion(K, _))),
     check('Cada KPI tiene naturaleza',
           forall(kpi(K, _, _, _), naturaleza_kpi(K, _))),
@@ -295,9 +295,9 @@ pruebas_integridad :-
           forall(kpi(K, _, _, _), meta_anual(K, _))),
     check('Cada KPI tiene unidad de medida',
           forall(kpi(K, _, _, _), unidad_kpi(K, _))),
-    check('Cada KPI esta asociado a un objetivo anual',
+    check('Cada KPI está asociado a un objetivo anual',
           forall(kpi(K, _, _, _), kpi_objetivo(K, _))),
-    check('Tipos de comparacion son tipo1..tipo4',
+    check('Tipos de comparación son tipo1..tipo4',
           forall(tipo_comparacion(_, T), member(T, [tipo1, tipo2, tipo3, tipo4]))),
     check('Naturalezas son acumulable o nivel',
           forall(naturaleza_kpi(_, N), member(N, [acumulable, nivel]))),
@@ -313,7 +313,7 @@ pruebas_integridad :-
           forall(referencias_4(_, R1, R2, R3, R4),
                  (number(R1), number(R2), number(R3), number(R4),
                   R1 > R2, R2 > R3, R3 > R4))),
-    check('Metodos de calculo y planes validos',
+    check('Métodos de cálculo y planes válidos',
           forall(kpi(_, Area, Metodo, Plan),
                  (member(Area, [financiera, clientes, procesos, aprendizaje]),
                   member(Metodo, [suma, promedio, ultimo]),
@@ -324,52 +324,52 @@ pruebas_integridad :-
           forall(registro(K, _, _, _), kpi(K, _, _, _))),
     check('Meses de registros entre 1 y 12',
           forall(registro(_, _, Mes, _), (integer(Mes), Mes >= 1, Mes =< 12))),
-    check('Areas de registros conocidas',
+    check('Áreas de registros conocidas',
           forall(registro(_, Area, _, _), member(Area, [norte, sur, este, rrhh]))),
-    check('Valores de registros numericos',
+    check('Valores de registros numéricos',
           forall(registro(_, _, _, V), number(V))),
-    check('KPIs planificados tienen meta periodica para sus meses con datos',
+    check('KPIs planificados tienen meta periódica para sus meses con datos',
           forall((registro(K, _, Mes, _), kpi(K, _, _, planificada)),
                  meta_periodica(K, Mes, _))),
     check('Todos los KPIs tienen al menos un registro',
           forall(kpi(K, _, _, _), registro(K, _, _, _))),
-    check('Las cuatro areas tienen datos',
+    check('Las cuatro áreas tienen datos',
           ( findall(A, registro(_, A, _, _), Areas),
             sort(Areas, [este, norte, rrhh, sur]) )),
     check('No hay KPIs duplicados', kpis_sin_duplicados),
     check('No hay objetivos anuales duplicados', objetivos_sin_duplicados),
-    check('No hay referencias huerfanas',
+    check('No hay referencias huérfanas',
           forall((referencias(K, _, _) ; referencias_4(K, _, _, _, _)),
                  kpi(K, _, _, _))),
-    check('No hay metas anuales huerfanas',
+    check('No hay metas anuales huérfanas',
           forall(meta_anual(K, _), kpi(K, _, _, _))),
-    check('No hay metas periodicas huerfanas',
+    check('No hay metas periódicas huérfanas',
           forall(meta_periodica(K, _, _), kpi(K, _, _, _))),
-    check('No hay naturalezas huerfanas',
+    check('No hay naturalezas huérfanas',
           forall(naturaleza_kpi(K, _), kpi(K, _, _, _))),
-    check('No hay unidades huerfanas',
+    check('No hay unidades huérfanas',
           forall(unidad_kpi(K, _), kpi(K, _, _, _))).
 
 
 % ============================================================
-% 2. CARGA DE MODULOS
+% 2. CARGA DE MÓDULOS
 % ============================================================
 
 pruebas_carga_modulos :-
-    seccion('CARGA DE MODULOS'),
+    seccion('CARGA DE MÓDULOS'),
     forall(member(M, [motor, reportes, validador, explicador, simulador,
                       persistencia, gestion, interfaz, menu, kpis,
                       objetivos, registros, perspectivas]),
-           ( format(atom(Nombre), 'Modulo cargado: ~w', [M]),
+           ( format(atom(Nombre), 'Módulo cargado: ~w', [M]),
              check(Nombre, current_module(M)) )).
 
 
 % ============================================================
-% 3. MOTOR LOGICO
+% 3. MOTOR LÓGICO
 % ============================================================
 
 pruebas_motor :-
-    seccion('MOTOR LOGICO'),
+    seccion('MOTOR LÓGICO'),
 
     check_num('Meta del periodo lineal acumulable mes 1 (ventas_totales)',
               calcular_meta_periodo(ventas_totales, 1), 1000),
@@ -424,7 +424,7 @@ pruebas_motor :-
               recalcular_valor_real(ventas_totales, norte, 1), 600),
     check_num('Valor real promedio (tiempo_espera sur mes 1)',
               recalcular_valor_real(tiempo_espera, sur, 1), 12),
-    check_num('Valor real ultimo (flujo_caja norte mes 1)',
+    check_num('Valor real último (flujo_caja norte mes 1)',
               recalcular_valor_real(flujo_caja, norte, 1), 120),
     check_falla('Valor real sin registros falla (ventas_totales sur mes 6)',
                 recalcular_valor_real(ventas_totales, sur, 6, _)),
@@ -440,39 +440,39 @@ pruebas_motor :-
     check_registros(kpi_ultimo, ultimo,
                     [registro(norte, 1, 10), registro(norte, 1, 20),
                      registro(norte, 1, 30)],
-                    30, 'Valor real ultimo con varios registros'),
-    check('Valor real sin registros falla con KPI sintetico',
+                    30, 'Valor real último con varios registros'),
+    check('Valor real sin registros falla con KPI sintético',
           con_kpi_y_registros(kpi_vacio, suma, lineal, acumulable, [],
               \+ recalcular_valor_real(kpi_vacio, norte, 1, _))),
 
     check_refs2(tipo1, kpi_t1, 500, 1000, 500, 'MAL',
-                'tipo1: valor igual al limite menor es MAL'),
+                'tipo1: valor igual al límite menor es MAL'),
     check_refs2(tipo1, kpi_t1, 500, 1000, 499, 'MAL',
-                'tipo1: valor bajo el limite menor es MAL'),
+                'tipo1: valor bajo el límite menor es MAL'),
     check_refs2(tipo1, kpi_t1, 500, 1000, 700, 'REGULAR',
                 'tipo1: valor intermedio es REGULAR'),
     check_refs2(tipo1, kpi_t1, 500, 1000, 1000, 'BIEN',
-                'tipo1: valor igual al limite mayor es BIEN'),
+                'tipo1: valor igual al límite mayor es BIEN'),
     check_refs2(tipo1, kpi_t1, 500, 1000, 1500, 'BIEN',
                 'tipo1: valor alto es BIEN'),
 
     check_refs2(tipo2, kpi_t2, 5, 15, 5, 'BIEN',
-                'tipo2: valor igual al limite menor es BIEN'),
+                'tipo2: valor igual al límite menor es BIEN'),
     check_refs2(tipo2, kpi_t2, 5, 15, 4, 'BIEN',
-                'tipo2: valor bajo el limite menor es BIEN'),
+                'tipo2: valor bajo el límite menor es BIEN'),
     check_refs2(tipo2, kpi_t2, 5, 15, 10, 'REGULAR',
                 'tipo2: valor intermedio es REGULAR'),
     check_refs2(tipo2, kpi_t2, 5, 15, 15, 'MAL',
-                'tipo2: valor igual al limite mayor es MAL'),
+                'tipo2: valor igual al límite mayor es MAL'),
     check_refs2(tipo2, kpi_t2, 5, 15, 16, 'MAL',
                 'tipo2: valor alto es MAL'),
 
     check_refs4(tipo3, kpi_t3, 50, 30, 10, 5, 20, 'BIEN',
                 'tipo3: valor en franja central es BIEN'),
     check_refs4(tipo3, kpi_t3, 50, 30, 10, 5, 30, 'BIEN',
-                'tipo3: valor en limite R2 es BIEN'),
+                'tipo3: valor en límite R2 es BIEN'),
     check_refs4(tipo3, kpi_t3, 50, 30, 10, 5, 10, 'BIEN',
-                'tipo3: valor en limite R3 es BIEN'),
+                'tipo3: valor en límite R3 es BIEN'),
     check_refs4(tipo3, kpi_t3, 50, 30, 10, 5, 40, 'REGULAR',
                 'tipo3: valor por encima de R2 es REGULAR'),
     check_refs4(tipo3, kpi_t3, 50, 30, 10, 5, 7, 'REGULAR',
@@ -537,7 +537,7 @@ pruebas_motor :-
                 evaluar_kpi(no_existe, norte, 1, _)),
     check_falla('Evaluar KPI en mes sin datos falla',
                 evaluar_kpi(ventas_totales, sur, 6, _)),
-    check_falla('Evaluar KPI en area desconocida falla',
+    check_falla('Evaluar KPI en área desconocida falla',
                 evaluar_kpi(ventas_totales, centro, 1, _)),
 
     check_eq('Evaluar valor directo ventas_totales',
@@ -550,20 +550,20 @@ pruebas_motor :-
           (evaluar_kpi(ventas_totales, norte, 1, A),
            evaluar_kpi(ventas_totales, norte, 1, B), A == B)),
 
-    check_eq('Estado global ventas_totales mes 1 agrega todas las areas',
+    check_eq('Estado global ventas_totales mes 1 agrega todas las áreas',
              evaluar_kpi_global(ventas_totales, 1), 'MAL'),
-    check_eq('Estado global margen_ganancia mes 1 agrega todas las areas',
+    check_eq('Estado global margen_ganancia mes 1 agrega todas las áreas',
              evaluar_kpi_global(margen_ganancia, 1), 'BIEN'),
     check_eq('Estado global de KPI sin datos es SIN_DATOS',
              evaluar_kpi_global(ventas_totales, 7), 'SIN_DATOS').
 
 
 % ============================================================
-% 4. EVALUACION JERARQUICA DE OBJETIVOS
+% 4. EVALUACIÓN JERÁRQUICA DE OBJETIVOS
 % ============================================================
 
 pruebas_objetivos :-
-    seccion('EVALUACION JERARQUICA (ARBOL CMI)'),
+    seccion('EVALUACIÓN JERÁRQUICA (ÁRBOL CMI)'),
     check_eq('Objetivo oa1 mes 1 es FALLIDO',
              evaluar_objetivo_anual(oa1, 1), 'FALLIDO'),
     check_eq('Objetivo oa3 mes 1 es FALLIDO',
@@ -588,17 +588,17 @@ pruebas_objetivos :-
              evaluar_objetivo_anual(oa2, 7), 'SIN_DATOS'),
     check_falla('Objetivo inexistente falla',
                 evaluar_objetivo_anual(no_existe, 1, _)),
-    check('Evaluacion de objetivo es determinista',
+    check('Evaluación de objetivo es determinista',
           (evaluar_objetivo_anual(oa1, 1, A),
            evaluar_objetivo_anual(oa1, 1, B), A == B)).
 
 
 % ============================================================
-% 5. REPORTES Y NAVEGACION
+% 5. REPORTES Y NAVEGACIÓN
 % ============================================================
 
 pruebas_reportes :-
-    seccion('REPORTES Y NAVEGACION'),
+    seccion('REPORTES Y NAVEGACIÓN'),
     check_eq('Tablero norte mes 1 completo',
              tablero_area(1, norte),
              [estado(costos_operativos, 'REGULAR'),
@@ -639,9 +639,9 @@ pruebas_reportes :-
             member(estado(ventas_totales, 'BIEN'), T),
             member(estado(costos_operativos, 'MAL'), T),
             member(estado(flujo_caja, 'REGULAR'), T) )),
-    check_eq('Tablero de mes sin datos es vacio',
+    check_eq('Tablero de mes sin datos es vacío',
              tablero_area(7, norte), []),
-    check_eq('Tablero de area inexistente es vacio',
+    check_eq('Tablero de área inexistente es vacío',
              tablero_area(1, no_existe), []),
     check_eq('KPIs financieros mes 1',
              kpis_por_perspectiva(financiera, 1),
@@ -659,7 +659,7 @@ pruebas_reportes :-
              kpis_por_perspectiva(aprendizaje, 1),
              [ausentismo, capacitacion_personal, ideas_innovadoras,
               rotacion_personal, satisfaccion_empleados]),
-    check_eq('KPIs de perspectiva sin datos es vacio',
+    check_eq('KPIs de perspectiva sin datos es vacío',
              kpis_por_perspectiva(no_existe, 1), []),
     check_eq('Objetivos fallidos mes 1',
              objetivos_fallidos(1), [oa1, oa3, oa5, oa8, oa10, oa11]),
@@ -693,7 +693,7 @@ pruebas_validador :-
                  validar_kpi(ventas_totales), ['[OK]', 'ventas_totales']),
     check_salida('Integridad global sin errores',
                  validar_integridad, ['[OK]']),
-    check_salida('Diagnostico global del CMI',
+    check_salida('Diagnóstico global del CMI',
                  diagnosticar_cmi, ['DIAGN', '[OK]']),
     check_salida('Validador detecta referencias desordenadas tipo1/tipo2',
                  con_kpi(kpi_invalido2,
@@ -715,7 +715,7 @@ pruebas_validador :-
                        kpis:unidad_kpi(kpi_invalido4, 'u') ],
                      validar_kpi(kpi_invalido4)),
                  ['[ERROR]', 'referencias desordenadas']),
-    check_salida('Validador detecta falta de tipo de comparacion',
+    check_salida('Validador detecta falta de tipo de comparación',
                  con_kpi(kpi_sin_tipo,
                      [ kpis:kpi(kpi_sin_tipo, financiera, suma, lineal),
                        kpis:naturaleza_kpi(kpi_sin_tipo, acumulable),
@@ -723,8 +723,8 @@ pruebas_validador :-
                        kpis:meta_anual(kpi_sin_tipo, 1200),
                        kpis:unidad_kpi(kpi_sin_tipo, 'u') ],
                      validar_kpi(kpi_sin_tipo)),
-                 ['[ERROR]', 'falta tipo de comparacion']),
-    check_salida('Validador detecta falta de meta periodica',
+                 ['[ERROR]', 'falta tipo de comparación']),
+    check_salida('Validador detecta falta de meta periódica',
                  con_kpi(kpi_plan_sin_meta,
                      [ kpis:kpi(kpi_plan_sin_meta, financiera, suma, planificada),
                        kpis:naturaleza_kpi(kpi_plan_sin_meta, acumulable),
@@ -734,7 +734,7 @@ pruebas_validador :-
                        kpis:unidad_kpi(kpi_plan_sin_meta, 'u'),
                        registros:registro(kpi_plan_sin_meta, norte, 1, 5) ],
                      validar_kpi(kpi_plan_sin_meta)),
-                 ['[ERROR]', 'metas periodicas']),
+                 ['[ERROR]', 'metas periódicas']),
     check_salida_siempre('Integridad detecta KPI sin objetivo',
                  con_kpi(kpi_huerfano,
                      [ kpis:kpi(kpi_huerfano, financiera, suma, lineal) ],
@@ -745,19 +745,19 @@ pruebas_validador :-
 
 
 % ============================================================
-% 7. METAPROGRAMACION (EXPLICADOR)
+% 7. METAPROGRAMACIÓN (EXPLICADOR)
 % ============================================================
 
 pruebas_explicador :-
-    seccion('METAPROGRAMACION (EXPLICADOR)'),
-    check_salida('Explicar evaluacion de KPI acumulable',
+    seccion('METAPROGRAMACIÓN (EXPLICADOR)'),
+    check_salida('Explicar evaluación de KPI acumulable',
                  explicar_evaluacion(ventas_totales, norte, 1),
-                 ['EXPLICACION', 'ventas_totales', 'norte', 'REGULAR',
+                 ['EXPLICACIÓN', 'ventas_totales', 'norte', 'REGULAR',
                   'Valor real', 'Meta del periodo', 'Meta acumulada',
                   'Factor de ajuste', 'Referencias ajustadas']),
-    check_salida('Explicar evaluacion de KPI de nivel',
+    check_salida('Explicar evaluación de KPI de nivel',
                  explicar_evaluacion(margen_ganancia, norte, 1),
-                 ['EXPLICACION', 'margen_ganancia', 'nivel', 'BIEN',
+                 ['EXPLICACIÓN', 'margen_ganancia', 'nivel', 'BIEN',
                   'Valor real', 'Meta del periodo']),
     check('Explicador omite meta acumulada para KPI de nivel',
           ( with_output_to(string(S), explicar_evaluacion(margen_ganancia, norte, 1)),
@@ -765,10 +765,10 @@ pruebas_explicador :-
             \+ sub_string(S, _, _, _, 'Meta acumulada') )),
     check_salida('Explicar objetivo anual',
                  explicar_objetivo(oa1, 1),
-                 ['EXPLICACION OBJETIVO', 'Aumentar ingresos por ventas',
+                 ['EXPLICACIÓN OBJETIVO', 'Aumentar ingresos por ventas',
                   'Responsable: Dir. Comercial', 'FALLIDO',
                   'ventas_totales', 'margen_ganancia']),
-    check_salida('Explicar objetivo usa el estado agregado de todas las areas',
+    check_salida('Explicar objetivo usa el estado agregado de todas las áreas',
                  explicar_objetivo(oa1, 1),
                  ['FALLIDO', 'ventas_totales: MAL', 'margen_ganancia: BIEN']),
     check_falla('Explicar KPI inexistente falla',
@@ -776,22 +776,22 @@ pruebas_explicador :-
 
 
 % ============================================================
-% 8. BASE DE DATOS DINAMICA (SIMULADOR)
+% 8. SIMULACIÓN DECLARATIVA (SIN MUTAR LA BASE)
 % ============================================================
 
 pruebas_simulador :-
-    seccion('SIMULACION DECLARATIVA (SIN MUTAR LA BASE)'),
+    seccion('SIMULACIÓN DECLARATIVA (SIN MUTAR LA BASE)'),
     retractall(simulador:historial_sim(_, _, _, _, _, _)),
-    check_salida('Historial vacio informa correctamente',
+    check_salida('Historial vacío informa correctamente',
                  ver_historial_simulaciones, ['No hay simulaciones']),
     check_salida('Simular ventas bajas produce MAL',
                  simular(ventas_totales, norte, 1, 10),
                  ['[SIM]', 'Estado:', 'MAL', '[FIN]']),
-    check_eq('La simulacion no altera el dato original',
+    check_eq('La simulación no altera el dato original',
              evaluar_kpi(ventas_totales, norte, 1), 'REGULAR'),
-    check_eq('Evaluar KPI con overrides vacios usa el real',
+    check_eq('Evaluar KPI con overrides vacíos usa el real',
              motor:evaluar_kpi_con(ventas_totales, norte, 1, []), 'REGULAR'),
-    check_salida('Simular satisfaccion alta produce BIEN',
+    check_salida('Simular satisfacción alta produce BIEN',
                  simular(satisfaccion_cliente, norte, 2, 99),
                  ['[SIM]', 'Estado:', 'BIEN', '[FIN]']),
     check_salida('El historial conserva las simulaciones',
@@ -802,37 +802,37 @@ pruebas_simulador :-
              motor:evaluar_kpi_con(ventas_totales, norte, 1,
                                    [override(ventas_totales, norte, 1, 10)]),
              'MAL'),
-    check_falla('KPI con overrides vacios y sin datos falla',
+    check_falla('KPI con overrides vacíos y sin datos falla',
                 motor:evaluar_kpi_con(ventas_totales, sur, 6, [], _)),
     check_salida_siempre('Simular con KPI inexistente informa ERROR',
                  simular(no_existe, norte, 1, 10),
-                 ['[ERROR]', 'KPI inexistente', 'Simulacion no realizada']),
-    check_salida_siempre('Simular con area invalida informa ERROR',
+                 ['[ERROR]', 'KPI inexistente', 'Simulación no realizada']),
+    check_salida_siempre('Simular con área inválida informa ERROR',
                  simular(ventas_totales, centro, 1, 10),
-                 ['[ERROR]', 'Area invalida', 'Simulacion no realizada']),
-    check_salida_siempre('Simular con mes invalido informa ERROR',
+                 ['[ERROR]', 'Área inválida', 'Simulación no realizada']),
+    check_salida_siempre('Simular con mes inválido informa ERROR',
                  simular(ventas_totales, norte, 13, 10),
-                 ['[ERROR]', 'Mes invalido', 'Simulacion no realizada']),
-    check_salida_siempre('Simular con valor no numerico informa ERROR',
+                 ['[ERROR]', 'Mes inválido', 'Simulación no realizada']),
+    check_salida_siempre('Simular con valor no numérico informa ERROR',
                  simular(ventas_totales, norte, 1, 'abc'),
-                 ['[ERROR]', 'Valor no numerico', 'Simulacion no realizada']),
+                 ['[ERROR]', 'Valor no numérico', 'Simulación no realizada']),
     check_falla('Simular con KPI inexistente devuelve fallo',
                 with_output_to(string(_), simular(no_existe, norte, 1, 10))),
-    check_falla('Simular con area invalida devuelve fallo',
+    check_falla('Simular con área inválida devuelve fallo',
                 with_output_to(string(_), simular(ventas_totales, centro, 1, 10))),
-    check_falla('Simular con mes invalido devuelve fallo',
+    check_falla('Simular con mes inválido devuelve fallo',
                 with_output_to(string(_), simular(ventas_totales, norte, 13, 10))),
-    check_falla('Simular con valor no numerico devuelve fallo',
+    check_falla('Simular con valor no numérico devuelve fallo',
                 with_output_to(string(_), simular(ventas_totales, norte, 1, 'abc'))),
     retractall(simulador:historial_sim(_, _, _, _, _, _)).
 
 
 % ============================================================
-% 9. GESTION DE REGISTROS (CRUD)
+% 9. GESTIÓN DE REGISTROS (CRUD)
 % ============================================================
 
 pruebas_gestion :-
-    seccion('GESTION DE REGISTROS (CRUD)'),
+    seccion('GESTIÓN DE REGISTROS (CRUD)'),
     check_salida('Agregar registro informa OK',
                  con_registros_preservados(ventas_totales, norte, 7,
                      agregar_registro(ventas_totales, norte, 7, 1000)),
@@ -846,15 +846,15 @@ pruebas_gestion :-
                  ['[ERROR]', 'KPI inexistente']),
     check_falla('Agregar registro con KPI inexistente devuelve fallo',
                 agregar_registro(no_existe, norte, 1, 10)),
-    check_salida_siempre('Agregar registro con area invalida falla',
+    check_salida_siempre('Agregar registro con área inválida falla',
                  agregar_registro(ventas_totales, centro, 1, 10),
-                 ['[ERROR]', 'Area invalida']),
-    check_salida_siempre('Agregar registro con mes invalido falla',
+                 ['[ERROR]', 'Área inválida']),
+    check_salida_siempre('Agregar registro con mes inválido falla',
                  agregar_registro(ventas_totales, norte, 13, 10),
-                 ['[ERROR]', 'Mes invalido']),
-    check_salida_siempre('Agregar registro con valor no numerico falla',
+                 ['[ERROR]', 'Mes inválido']),
+    check_salida_siempre('Agregar registro con valor no numérico falla',
                  agregar_registro(ventas_totales, norte, 1, 'abc'),
-                 ['[ERROR]', 'Valor no numerico']),
+                 ['[ERROR]', 'Valor no numérico']),
     check_salida('Reemplazar registro informa OK y cantidad',
                  con_registros_preservados(ventas_totales, norte, 1,
                      reemplazar_registro(ventas_totales, norte, 1, 1111)),
@@ -876,14 +876,14 @@ pruebas_gestion :-
     check_salida_siempre('Eliminar registros inexistentes informa INFO',
                  con_registros_preservados(ventas_totales, norte, 7,
                      eliminar_registros(ventas_totales, norte, 7)),
-                 ['[INFO]', 'No habia registros']),
+                 ['[INFO]', 'No había registros']),
     check_salida('Listar todos los registros muestra datos',
                  listar_registros,
-                 ['KPI', 'Area', 'Mes', 'Valor', 'ventas_totales', 'norte']),
+                 ['KPI', 'Área', 'Mes', 'Valor', 'ventas_totales', 'norte']),
     check_salida('Listar registros filtrados muestra el valor',
                  listar_registros(ventas_totales, norte, 1),
                  ['ventas_totales', 'norte', '1', '600']),
-    check_salida('Listar registros filtrados vacios informa INFO',
+    check_salida('Listar registros filtrados vacíos informa INFO',
                  listar_registros(ventas_totales, norte, 7),
                  ['[INFO]', 'No hay registros']).
 
@@ -894,7 +894,7 @@ pruebas_gestion :-
 
 pruebas_persistencia :-
     seccion('PERSISTENCIA DE ESTADO'),
-    check('Guardar estado incluye configuracion y datos',
+    check('Guardar estado incluye configuración y datos',
           con_archivo_preservado('estado_cmi.pl', (
               guardar_estado,
               exists_file('estado_cmi.pl'),
@@ -906,7 +906,7 @@ pruebas_persistencia :-
               sub_string(Contenido, _, _, _, 'unidad_kpi('),
               sub_string(Contenido, _, _, _, 'registro(')
           ))),
-    check('Guardar/cargar conserva toda la configuracion de un KPI temporal',
+    check('Guardar/cargar conserva toda la configuración de un KPI temporal',
           con_archivo_preservado('estado_cmi.pl', (
               limpiar_kpi_sintetico(kpi_roundtrip),
               assertz(kpis:kpi(kpi_roundtrip, financiera, suma, planificada)),
@@ -975,31 +975,31 @@ pruebas_interfaz :-
 
 
 % ============================================================
-% 12. ENTRADA ROBUSTA DEL MENU
+% 12. ENTRADA ROBUSTA DEL MENÚ
 % ============================================================
 
 pruebas_menu :-
-    seccion('ENTRADA ROBUSTA DEL MENU'),
-    check_salida('menu: rechaza mes invalido y luego acepta 3',
+    seccion('ENTRADA ROBUSTA DEL MENÚ'),
+    check_salida('menú: rechaza mes inválido y luego acepta 3',
                  con_entrada([13, 3],
                      ( menu:leer_mes(Mes), Mes == 3 )),
                  ['[ERROR]', 'entre 1 y 12']),
-    check_salida('menu: rechaza area invalida y luego acepta norte',
+    check_salida('menú: rechaza área inválida y luego acepta norte',
                  con_entrada([centro, norte],
                      ( menu:leer_area(Area), Area == norte )),
-                 ['[ERROR]', 'Area invalida']),
-    check_salida('menu: rechaza KPI inexistente y luego acepta uno valido',
+                 ['[ERROR]', 'Área inválida']),
+    check_salida('menú: rechaza KPI inexistente y luego acepta uno válido',
                  con_entrada([no_existe, ventas_totales],
                      ( menu:leer_kpi(KPI), KPI == ventas_totales )),
                  ['[ERROR]', 'KPI inexistente']),
-    check_salida('menu: rechaza texto donde se espera un entero',
+    check_salida('menú: rechaza texto donde se espera un entero',
                  con_entrada([abc, 5],
-                     ( menu:leer_entero('Numero: ', N), N == 5 )),
-                 ['[ERROR]', 'numero entero']),
-    check_salida('menu: rechaza texto donde se espera un numero',
+                     ( menu:leer_entero('Número: ', N), N == 5 )),
+                 ['[ERROR]', 'número entero']),
+    check_salida('menú: rechaza texto donde se espera un número',
                  con_entrada([abc, 12.5],
                      ( menu:leer_numero('Valor: ', N2), N2 =:= 12.5 )),
-                 ['[ERROR]', 'valor numerico']),
-    check('menu: ante EOF cancela la entrada con excepcion controlada',
+                 ['[ERROR]', 'valor numérico']),
+    check('menú: ante EOF cancela la entrada con excepción controlada',
           con_entrada([],
-              catch(menu:leer_entero('Numero: ', _), entrada_cancelada, true))).
+              catch(menu:leer_entero('Número: ', _), entrada_cancelada, true))).

@@ -13,7 +13,7 @@ explicar_evaluacion(KPI, Area, Mes) :-
     tipo_comparacion(KPI, Tipo),
     (   unidad_kpi(KPI, Unidad) -> true
     ;   Unidad = '' ),
-    nl, writeln('--- EXPLICACION ---'),
+    nl, writeln('--- EXPLICACIÓN ---'),
     format('El KPI ~w en ~w (Mes ~w) fue evaluado como: ~w~n', [KPI, Area, Mes, Estado]),
     format('Naturaleza del KPI: ~w~n', [Naturaleza]),
     format('Valor real calculado: ~2f ~w~n', [ValorReal, Unidad]),
@@ -37,7 +37,7 @@ explicar_objetivo(IdObj, Mes) :-
     objetivo_anual(IdObj, _, _, Desc),
     (   responsable_objetivo(IdObj, Responsable) -> true
     ;   Responsable = 'Sin responsable' ),
-    nl, format('--- EXPLICACION OBJETIVO: ~w ---~n', [Desc]),
+    nl, format('--- EXPLICACIÓN OBJETIVO: ~w ---~n', [Desc]),
     format('Responsable: ~w~n', [Responsable]),
     format('Estado del objetivo: ~w~n', [EstadoObj]),
     format('Desglose de KPIs:~n'),
