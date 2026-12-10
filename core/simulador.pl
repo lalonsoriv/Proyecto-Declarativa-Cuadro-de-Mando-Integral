@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(simulador, [simular/4, ver_historial_simulaciones/0]).
 :- dynamic historial_sim/6.
 :- use_module('../data/kpis').

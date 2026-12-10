@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(registros, [registro/4]).
 :- dynamic registro/4.
 

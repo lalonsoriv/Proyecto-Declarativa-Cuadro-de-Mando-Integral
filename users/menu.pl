@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(menu, [menu/0]).
 :- use_module(library(readutil)).
 :- use_module('../data/kpis').

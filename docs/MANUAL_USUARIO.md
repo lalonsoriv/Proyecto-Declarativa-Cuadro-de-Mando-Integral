@@ -17,9 +17,10 @@ del objetivo: `CUMPLIDO`, `EN_RIESGO`, `FALLIDO` o `SIN_DATOS`.
 
 1. Instalar SWI-Prolog 10.x.
 2. Abrir una terminal en la raíz del proyecto.
-3. Ejecutar:
+3. Activar UTF-8 y ejecutar (en Windows):
 
 ```powershell
+chcp 65001
 swipl main.pl
 ```
 

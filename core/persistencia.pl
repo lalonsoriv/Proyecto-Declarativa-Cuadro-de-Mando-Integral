@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(persistencia, [guardar_estado/0, cargar_estado/0]).
 :- use_module('../data/kpis').
 :- use_module('../data/registros').

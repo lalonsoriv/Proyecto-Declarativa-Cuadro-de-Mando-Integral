@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(motor, [evaluar_kpi/4, evaluar_kpi_con/5, evaluar_kpi_global/3,
                   evaluar_objetivo_anual/3, recalcular_valor_real/4,
                   calcular_meta_acumulada/3, calcular_meta_periodo/3,

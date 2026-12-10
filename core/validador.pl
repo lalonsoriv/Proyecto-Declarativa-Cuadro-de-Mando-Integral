@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(validador, [diagnosticar_cmi/0, validar_kpi/1, validar_integridad/0]).
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').

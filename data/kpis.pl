@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(kpis, [kpi/4, naturaleza_kpi/2, tipo_comparacion/2, referencias/3,
                  referencias_4/5, meta_anual/2, meta_periodica/3, unidad_kpi/2]).
 :- dynamic kpi/4.

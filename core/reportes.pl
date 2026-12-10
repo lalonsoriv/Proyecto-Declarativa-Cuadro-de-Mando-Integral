@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(reportes, [tablero_area/3, kpis_por_perspectiva/3, objetivos_fallidos/2, exportar_csv/0]).
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').

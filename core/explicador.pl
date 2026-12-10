@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(explicador, [explicar_evaluacion/3, explicar_objetivo/2]).
 :- use_module('../data/kpis').
 :- use_module('../data/objetivos').

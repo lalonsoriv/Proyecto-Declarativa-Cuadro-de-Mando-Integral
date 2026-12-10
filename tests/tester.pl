@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(tester, [correr_pruebas/0, pruebas_fallidas/1]).
 
 :- use_module(library(readutil)).

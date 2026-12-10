@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(objetivos, [objetivo_estrategico/3, objetivo_anual/4, kpi_objetivo/2, responsable_objetivo/2]).
 
 objetivo_estrategico(oe1, 'Maximizar rentabilidad', financiera).

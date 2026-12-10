@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- module(gestion, [agregar_registro/4, reemplazar_registro/4,
                     eliminar_registros/3, listar_registros/0,
                     listar_registros/3, validar_registro/4]).

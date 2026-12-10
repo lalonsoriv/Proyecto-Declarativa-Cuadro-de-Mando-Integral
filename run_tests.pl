@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- ensure_loaded('main.pl').
 :- ensure_loaded('tests/tester.pl').
 

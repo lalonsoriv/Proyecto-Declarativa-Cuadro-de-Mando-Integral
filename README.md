@@ -28,15 +28,17 @@ valida la calidad de los datos y genera reportes CSV.
 
 ## Ejecución
 
-```powershell
-# Cargar el sistema sin iniciar el menú
-swipl -q -g "consult('main.pl')" -t halt
+En Windows, activa UTF-8 antes de iniciar para que las tildes se vean
+correctamente:
 
-# Iniciar la aplicación interactiva
+```powershell
+chcp 65001
 swipl main.pl
 # luego:
 ?- inicio.
 ```
+
+En Linux/macOS basta con `swipl main.pl` si la terminal usa UTF-8.
 
 ## Pruebas
 
